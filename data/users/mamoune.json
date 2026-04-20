@@ -1,0 +1,34 @@
+{
+  "name": "Mamoune",
+  "avatar": "M",
+  "moveDate": "2026-06-18",
+  "startDate": "2026-04-18",
+  "totalXP": 0,
+  "streak": 0,
+  "lastActive": null,
+  "dailyGoal": 10,
+  "dailyProgress": 0,
+  "badges": [],
+  "progress": {
+    "a1": {
+      "completed": [],
+      "quizScores": {}
+    },
+    "a2": {
+      "completed": [],
+      "quizScores": {}
+    },
+    "b1": {
+      "completed": [],
+      "quizScores": {}
+    },
+    "b2": {
+      "completed": [],
+      "quizScores": {}
+    }
+  },
+  "writing": {},
+  "unlockedLevels": [
+    "a1"
+  ]
+}
