@@ -336,11 +336,12 @@ export default function DashboardApp({ user }) {
     const today = new Date().toISOString().split('T')[0];
     const streak = userData.lastActive === today ? userData.streak : (userData.streak || 0) + 1;
 
-    // Check if level is complete (21 days)
+    // Check if level is complete
     const unlocked = [...(userData.unlockedLevels || ['a1'])];
     const levelOrder = ['a1', 'a2', 'b1', 'b2'];
     const currentIdx = levelOrder.indexOf(levelId);
-    if (progress[levelId].completed.length >= 21 && currentIdx < 3) {
+    const requiredDays = getLevelData(levelId)?.totalDays || 21;
+    if (progress[levelId].completed.length >= requiredDays && currentIdx < 3) {
       const nextLevel = levelOrder[currentIdx + 1];
       if (!unlocked.includes(nextLevel)) unlocked.push(nextLevel);
     }
@@ -497,7 +498,7 @@ export default function DashboardApp({ user }) {
       <div className="content-area animate-fade-in">
         {/* Hero */}
         <div className="dashboard-hero" style={{ position: 'relative', overflow: 'hidden' }}>
-          <img src="/assets/student2.png" style={{ position: 'absolute', right: -20, bottom: -20, height: '120%', opacity: 0.8, zIndex: 0 }} alt="student hero" />
+          <img src="/assets/student2.png" className="hero-image" alt="student hero" />
           <div style={{ position: 'relative', zIndex: 1 }}>
             <p className="hero-greeting">
               {new Date().getHours() < 12 ? 'Buenos días' : new Date().getHours() < 20 ? 'Buenas tardes' : 'Buenas noches'}

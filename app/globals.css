@@ -226,6 +226,15 @@ h1 { font-size: 2.5rem; } h2 { font-size: 1.75rem; } h3 { font-size: 1.25rem; } 
   position: relative;
   overflow: hidden;
 }
+.hero-image {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  height: 120%;
+  opacity: 0.8;
+  z-index: 0;
+  pointer-events: none;
+}
 .dashboard-hero::before {
   content: '';
   position: absolute;
@@ -623,6 +632,11 @@ h1 { font-size: 2.5rem; } h2 { font-size: 1.75rem; } h3 { font-size: 1.25rem; } 
   .fab-menu-toggle { display: flex; }
   .level-roadmap { grid-template-columns: 1fr; }
   .dashboard-hero { padding: 24px; }
+  .hero-image {
+    height: 100%;
+    right: -40px;
+    opacity: 0.25;
+  }
   .hero-title { font-size: 1.5rem; }
   .countdown-container { flex-wrap: wrap; }
   .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

@@ -9,6 +9,7 @@ function getDefaultUserData(session) {
     avatar: session.avatar,
     move_date: session.moveDate || '2026-06-18',
     start_date: new Date().toISOString().split('T')[0],
+    start_date_setup: false,
     total_xp: 0,
     streak: 0,
     last_active: null,
@@ -34,6 +35,7 @@ function dbToCamel(data) {
     avatar: data.avatar,
     moveDate: data.move_date,
     startDate: data.start_date,
+    startDateSetup: data.start_date_setup || false,
     totalXP: data.total_xp,
     streak: data.streak,
     lastActive: data.last_active,
@@ -42,7 +44,7 @@ function dbToCamel(data) {
     badges: data.badges,
     progress: data.progress,
     writing: data.writing,
-    unlockedLevels: data.unlocked_levels,
+    unlockedLevels: data.unlocked_levels || ['a1'],
   };
 }
 
@@ -95,6 +97,8 @@ export async function POST(request) {
     if (updates.badges !== undefined) dbUpdates.badges = updates.badges;
     if (updates.progress !== undefined) dbUpdates.progress = updates.progress;
     if (updates.unlockedLevels !== undefined) dbUpdates.unlocked_levels = updates.unlockedLevels;
+    if (updates.startDateSetup !== undefined) dbUpdates.start_date_setup = updates.startDateSetup;
+    if (updates.startDate !== undefined) dbUpdates.start_date = updates.startDate;
 
     if (updates.writing !== undefined) {
       // Fetch existing row to merge writing
