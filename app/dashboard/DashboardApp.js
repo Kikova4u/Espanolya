@@ -403,7 +403,7 @@ export default function DashboardApp({ user }) {
             <span className="nav-icon">🏠</span> Dashboard
           </a>
           {['a1', 'a2', 'b1', 'b2'].map(lvl => {
-            const unlocked = userData?.unlockedLevels?.includes(lvl);
+            const unlocked = lvl === 'a1' || userData?.unlockedLevels?.includes(lvl);
             const names = { a1: 'A1 — Acceso', a2: 'A2 — Plataforma', b1: 'B1 — Umbral', b2: 'B2 — Avanzado' };
             return (
               <a key={lvl} className={`nav-item ${!unlocked ? 'locked' : ''} ${view === 'level' && viewData?.id === lvl ? 'active' : ''}`}
@@ -569,7 +569,7 @@ export default function DashboardApp({ user }) {
         <h2 style={{ marginBottom: 16 }}>Your Roadmap</h2>
         <div className="level-roadmap">
           {[A1_DATA, A2_DATA, B1_DATA, B2_DATA].map(level => {
-            const unlocked = userData?.unlockedLevels?.includes(level.id);
+            const unlocked = level.id === 'a1' || userData?.unlockedLevels?.includes(level.id);
             const completed = userData?.progress?.[level.id]?.completed?.length || 0;
             const pct = Math.round((completed / level.totalDays) * 100);
             return (

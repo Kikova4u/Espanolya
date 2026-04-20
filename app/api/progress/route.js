@@ -44,7 +44,7 @@ function dbToCamel(data) {
     badges: data.badges,
     progress: data.progress,
     writing: data.writing,
-    unlockedLevels: data.unlocked_levels || ['a1'],
+    unlockedLevels: (Array.isArray(data.unlocked_levels) && data.unlocked_levels.length > 0) ? data.unlocked_levels : ['a1'],
   };
 }
 
